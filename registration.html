@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZentroBuy – Create Account</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* same base styles as login */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Poppins", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffe9b3 0, #161623 45%, #050509 100%);
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .blob {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.6;
+      z-index: -1;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .blob-1 {
+      width: 260px;
+      height: 260px;
+      background: #facc15;
+      top: -60px;
+      left: -30px;
+      animation: float 10s infinite alternate ease-in-out;
+    }
+    .blob-2 {
+      width: 260px;
+      height: 260px;
+      background: #f97316;
+      bottom: -80px;
+      right: -40px;
+      animation: float 12s infinite alternate ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -30px) scale(1.1); }
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      animation: cardIn 0.7s ease-out;
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+    .brand-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #facc15, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #111827;
+      box-shadow: 0 0 18px rgba(250,204,21,0.8);
+    }
+    .brand-text {
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      font-size: 1.2rem;
+    }
+    .card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.97), rgba(30,64,175,0.9));
+      border-radius: 26px;
+      padding: 22px 22px 16px;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px);
+    }
+    .card-header {
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: #cbd5f5;
+      opacity: 0.9;
+    }
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+      flex: 1;
+    }
+    label {
+      font-size: 0.8rem;
+      display: block;
+      margin-bottom: 4px;
+      color: #e5e7eb;
+    }
+    .input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.9);
+      color: #f9fafb;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .input:focus, select:focus {
+      border-color: rgba(250,204,21,0.9);
+      box-shadow:
+        0 0 0 1px rgba(250,204,21,0.6),
+        0 0 18px rgba(250,204,21,0.3);
+    }
+    .row-inline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+      color: #9ca3af;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row-inline a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.78rem;
+    }
+    .row-inline a:hover {
+      text-decoration: underline;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #fde047, #f97316);
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow:
+        0 10px 20px rgba(248, 181, 33, 0.45),
+        0 0 0 1px rgba(180, 83, 9, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      margin-bottom: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow:
+        0 14px 30px rgba(248, 181, 33, 0.55),
+        0 0 0 1px rgba(180, 83, 9, 0.7);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow:
+        0 4px 12px rgba(248, 181, 33, 0.4),
+        0 0 0 1px rgba(180, 83, 9, 0.4);
+    }
+    .small-links {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+    .small-links a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+    .small-links a:hover {
+      text-decoration: underline;
+    }
+    .contact-strip {
+      margin-top: 10px;
+      border-top: 1px solid rgba(148,163,184,0.4);
+      padding-top: 8px;
+      font-size: 0.78rem;
+      color: #d1d5db;
+    }
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .contact-line span.icon {
+      width: 18px;
+      text-align: center;
+    }
+    .contact-line a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+    .contact-line a:hover {
+      text-decoration: underline;
+    }
+    .contact-note {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="wrapper">
+    <div class="brand-header">
+      <div class="brand-pill">Z</div>
+      <div class="brand-text">ZENTROBUY</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Create your account</div>
+        <div class="card-subtitle">Join ZentroBuy and launch your shopping journey from one unified dashboard.</div>
+      </div>
+
+      <form>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First name</label>
+            <input id="firstName" type="text" class="input" placeholder="Megharaja" />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last name</label>
+            <input id="lastName" type="text" class="input" placeholder="MH" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email address</label>
+          <input id="regEmail" type="email" class="input" placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" type="password" class="input" placeholder="Create a strong password" />
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword2">Confirm password</label>
+          <input id="regPassword2" type="password" class="input" placeholder="Re-enter your password" />
+        </div>
+
+        <div class="form-group">
+          <label for="usage">How do you shop most?</label>
+          <select id="usage">
+            <option>Casual deals & offers</option>
+            <option>Electronics & gadgets</option>
+            <option>Fashion & lifestyle</option>
+            <option>Home, kitchen & appliances</option>
+            <option>Everything, I shop a lot</option>
+          </select>
+        </div>
+
+        <div class="row-inline">
+          <div>
+            <input type="checkbox" id="terms" style="margin-right:4px;" />
+            <label for="terms" style="font-size:0.78rem;">
+              I agree to the <a href="privacy.html">Privacy Policy</a>.
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Create account</button>
+      </form>
+
+      <div class="small-links">
+        Already have an account? <a href="login.html">Login here</a>
+      </div>
+      <div class="small-links">
+        <a href="index.html">← Back to main launcher</a>
+      </div>
+
+      <div class="contact-strip">
+        <div class="contact-line">
+          <span class="icon">📧</span>
+          <span>Email: <a href="mailto:support@zentrobuy.example">support@zentrobuy.example</a></span>
+        </div>
+        <div class="contact-line">
+          <span class="icon">📞</span>
+          <span>Phone: +91-00000-00000</span>
+        </div>
+        <div class="contact-line">
+          <span class="icon">📸</span>
+          <span>Instagram: <a href="#">@zentrobuy</a></span>
+        </div>
+        <div class="contact-line">
+          <span class="icon">🌐</span>
+          <span>Website: <a href="index.html">zentrobuy.app</a></span>
+        </div>
+        <div class="contact-line">
+          <span class="icon">📍</span>
+          <span>Based in: Bengaluru, India</span>
+        </div>
+        <div class="contact-note">
+          We use your data only to power and improve your ZentroBuy experience.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
