@@ -1,10 +1,3 @@
-/* Create database */
-CREATE DATABASE IF NOT EXISTS zentrobuy
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE zentrobuy;
-
 /* Drop old tables if they exist (optional – for a clean reset) */
 DROP TABLE IF EXISTS login_activity;
 DROP TABLE IF EXISTS search_queries;
